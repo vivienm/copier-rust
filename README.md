@@ -55,17 +55,24 @@ cargo update
 cargo fmt
 ```
 
-Run the tests:
+Run the checks:
 
 ```bash
 just ci
+```
+
+If you enabled `nix_flake` for an application, add the lockfiles to Git before running the flake checks. Nix builds the application and runs its tests.
+
+```bash
+git add flake.lock Cargo.lock
+nix flake check
 ```
 
 If you enabled `github_pages`, [configure your GitHub repository](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) before the first push to its default branch: in **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**. The generated workflow will then publish the library documentation.
 
 You are now ready to start coding!
 
-To enable updates, commit the generated files, including `.copier-answers.yml`.
+Commit the project files, including `Cargo.lock` and `.copier-answers.yml`, as well as `flake.lock` if you enabled Nix. Copier uses `.copier-answers.yml` to update the project.
 
 Before updating, enter the generated project's directory and make sure its working tree is clean.
 
@@ -74,3 +81,5 @@ Later, to update your project as this template evolves, run:
 ```bash
 copier update --skip-answered
 ```
+
+After resolving any conflicts, run `cargo update --workspace` and commit `Cargo.lock` with the other changes.
