@@ -158,8 +158,12 @@ github_pages:
   help: "Enable GitHub Pages"
   type: "bool"
   default: "{{ forge == 'github' and project_type == 'library' }}"
+  validator: >
+    {%- if github_pages and (forge != 'github' or project_type != 'library') -%}
+    GitHub Pages is only available for libraries hosted on GitHub.
+    {%- endif -%}
 
-pages_url:
+documentation_url:
   when: false
   default: >
     {%- if github_pages -%}
@@ -167,4 +171,5 @@ pages_url:
     {%- if github_repo | lower != ((github_user | lower) ~ '.github.io') -%}
     /{{ github_repo }}
     {%- endif -%}
+    /docs/{{ package_name | replace('-', '_') }}/
     {%- endif -%}

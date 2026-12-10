@@ -8,7 +8,7 @@ description = {{ toml_string(project_description.removesuffix('.')) }}
 repository = {{ toml_string(repo_url) }}
 {% endif %}
 {% if github_pages %}
-documentation = {{ toml_string(pages_url ~ '/docs/' ~ (package_name | replace('-', '_')) ~ '/') }}
+documentation = {{ toml_string(documentation_url) }}
 {% endif %}
 license = {{ toml_string('LicenseRef-Proprietary' if license == 'Proprietary' else license) }}
 publish = false

@@ -54,7 +54,7 @@ jobs:
       id-token: "write"
     environment:
       name: "github-pages"
-      url: "${{ '{{' }} steps.deployment.outputs.page_url {{ '}}' }}"
+      url: "{{ documentation_url }}"
     runs-on: "ubuntu-latest"
     steps:
       - name: "Download docs artifact"
@@ -62,11 +62,14 @@ jobs:
         with:
           name: "docs"
           path: "${{ '{{' }} runner.temp {{ '}}' }}/pages/docs"
+      - name: "Create documentation redirect"
+        run: >-
+          echo '<meta http-equiv="refresh" content="0; url=docs/{{ package_name | replace('-', '_') }}/">'
+          > "${RUNNER_TEMP}/pages/index.html"
       - name: "Upload pages artifact"
         uses: "actions/upload-pages-artifact@v5"
         with:
           path: "${{ '{{' }} runner.temp {{ '}}' }}/pages"
       - name: "Deploy pages"
-        id: "deployment"
         uses: "actions/deploy-pages@v5"
 {% endif %}
