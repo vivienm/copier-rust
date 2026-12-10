@@ -90,15 +90,12 @@ copyright_year:
 package_name:
   help: "Rust crate name (dashes are recommended over underscores)"
   type: "str"
-  default: "{{ project_slug }}"
+  default: >-
+    {%- from 'macros.jinja' import rust_package_name_error -%}
+    {{ project_slug if not rust_package_name_error(project_slug, project_type) else UNSET }}
   validator: >
-    {%- if not package_name | regex_search('^[a-z][a-z0-9]*([-_][a-z0-9]+)*\\Z') -%}
-    You must provide a valid Rust crate name.
-    {%- elif package_name == 'std' -%}
-    The Rust crate name 'std' conflicts with the standard library.
-    {%- elif project_type == 'application' and package_name in ['build', 'deps', 'examples', 'incremental'] -%}
-    The Rust binary name '{{ package_name }}' conflicts with Cargo's build directory names.
-    {%- endif -%}
+    {%- from 'macros.jinja' import rust_package_name_error -%}
+    {{ rust_package_name_error(package_name, project_type) }}
 
 rust_toolchain:
   help: "Rust toolchain"

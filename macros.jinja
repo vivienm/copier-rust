@@ -1,3 +1,13 @@
+{% macro rust_package_name_error(name, project_type) -%}
+{%- if not name | regex_search('^[a-z][a-z0-9]*([-_][a-z0-9]+)*\\Z') -%}
+You must provide a valid Rust crate name.
+{%- elif name == 'std' -%}
+The Rust crate name 'std' conflicts with the standard library.
+{%- elif project_type == 'application' and name in ['build', 'deps', 'examples', 'incremental'] -%}
+The Rust binary name '{{ name }}' conflicts with Cargo's build directory names.
+{%- endif -%}
+{%- endmacro %}
+
 {# JSON permits a literal DEL character, but TOML requires it to be escaped. #}
 {% macro toml_string(value) -%}
 {{ value | to_json(ensure_ascii=False) | replace('\x7f', '\\u007f') }}
