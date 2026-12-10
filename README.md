@@ -18,7 +18,7 @@ An opinionated [Copier](https://copier.readthedocs.io/en/stable/) template for R
 
 ## Quickstart
 
-First, [install Copier](https://copier.readthedocs.io/en/stable/#installation).
+First, [install Copier 9.19.1 or later](https://copier.readthedocs.io/en/stable/#installation).
 
 Then, to create a new project based on this template, run the following command and fill in the form:
 
@@ -64,6 +64,10 @@ just ci
 If you enabled `github_pages`, [configure your GitHub repository](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) before the first push to its default branch: in **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**. The generated workflow will then publish the library documentation.
 
 You are now ready to start coding!
+
+To enable updates, commit the generated files, including `.copier-answers.yml`.
+
+Before updating, enter the generated project's directory and make sure its working tree is clean.
 
 Later, to update your project as this template evolves, run:
 
