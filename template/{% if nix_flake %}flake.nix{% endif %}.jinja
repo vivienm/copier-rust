@@ -46,7 +46,7 @@
             pkgs = pkgsFor.${system};
           in
           f {
-            inherit pkgs system;
+            inherit pkgs;
             rustToolchain = pkgs.rust-bin.fromRustupToolchainFile ./rust-toolchain.toml;
           }
         );
@@ -70,11 +70,9 @@
               src = self;
               cargoLock.lockFile = ./Cargo.lock;
 
-              doCheck = false;
-
               meta = {
-                mainProgram = {{ nix_string(package_name) }};
                 inherit (cargoToml.package) description;
+                mainProgram = cargoToml.package.default-run or cargoToml.package.name;
                 license =
                   if isUnfree then lib.licenses.unfree else lib.getLicenseFromSpdxId cargoToml.package.license;
               };
@@ -82,14 +80,9 @@
         }
       );
 
-      checks = eachSystem (
-        { system, ... }:
-        {
-          package = self.packages.${system}.default.overrideAttrs {
-            doCheck = true;
-          };
-        }
-      );
+      checks = lib.genAttrs systems (system: {
+        package = self.packages.${system}.default;
+      });
 
 {% endif %}
       devShells = eachSystem (
