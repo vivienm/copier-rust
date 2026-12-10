@@ -1,9 +1,10 @@
+{% from "macros.jinja" import markdown_text %}
 {% if rust_toolchain == "nightly" or rust_toolchain.startswith("nightly-") %}
 #![cfg_attr(doc, feature(doc_cfg))]
 
 {% endif %}
 {% for line in project_description.splitlines() %}
-//!{{ ' ' + line if line else '' }}
+//!{{ ' ' + markdown_text(line) if line else '' }}
 {% endfor %}
 {% if forge != "none" %}
 //!
