@@ -31,7 +31,7 @@ jobs:
       - name: "Install development tools"
         uses: "taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b" # v2.91.7
         with:
-          tool: "just, cargo-audit, typos"
+          tool: "just, cargo-audit, typos, zizmor"
       - name: "Fetch Rust dependencies"
         run: "cargo fetch --locked"
       - name: "Run Just"
@@ -41,6 +41,7 @@ jobs:
           SCCACHE_GHA_ENABLED: "true"
           RUSTFLAGS: "-D warnings"
           RUSTDOCFLAGS: "-D warnings"
+          ZIZMOR_FORMAT: "github"
 {% if project_type == "library" %}
       - name: "Upload docs artifact"
         uses: "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9" # v7.0.2

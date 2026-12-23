@@ -20,7 +20,7 @@ _message_after_copy: |
   Install Rust with rustup if needed, then run:
 
       rustup component add rustfmt clippy
-      cargo install --locked just cargo-audit typos-cli
+      cargo +stable install --locked just cargo-audit typos-cli{% if forge == 'github' %} zizmor{% endif %}{{ '' }}
   {% endif %}
 
   Resolve the dependencies, format the code, and run the checks:
@@ -28,9 +28,9 @@ _message_after_copy: |
       cargo generate-lockfile
       cargo fmt
       just ci
-  {% if nix_flake and project_type == 'application' %}
+  {% if nix_flake %}
 
-  To run the flake checks:
+  Validate the flake after adding the lockfiles to Git.
 
       git add flake.lock Cargo.lock
       nix flake check

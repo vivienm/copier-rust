@@ -80,8 +80,26 @@
         }
       );
 
+{% endif %}
+{% if project_type == "application" or forge == "github" %}
       checks = lib.genAttrs systems (system: {
+{% if project_type == "application" %}
         package = self.packages.${system}.default;
+{% endif %}
+{% if forge == "github" %}
+{% if project_type == "application" %}
+
+{% endif %}
+        zizmor =
+          let
+            pkgs = pkgsFor.${system};
+          in
+          pkgs.runCommand "zizmor-check" { nativeBuildInputs = [ pkgs.zizmor ]; } ''
+            cd "${self}"
+            zizmor --offline --strict-collection .
+            touch "$out"
+          '';
+{% endif %}
       });
 
 {% endif %}
@@ -99,6 +117,9 @@
               pkgs.pinact
 {% endif %}
               pkgs.typos
+{% if forge == "github" %}
+              pkgs.zizmor
+{% endif %}
               rustToolchain
             ];
           };

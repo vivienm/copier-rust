@@ -44,8 +44,10 @@ Otherwise, install Rust using rustup, then install the required components and d
 
 ```bash
 rustup component add rustfmt clippy
-cargo install --locked just cargo-audit typos-cli
+cargo +stable install --locked just cargo-audit typos-cli
 ```
+
+If you chose GitHub and work outside the Nix development shell, add `zizmor` to the `cargo +stable install` command. [zizmor installation](https://docs.zizmor.sh/installation/)
 
 Resolve the dependencies allowed by `Cargo.toml`, format the code, and run the checks:
 
@@ -55,7 +57,9 @@ cargo fmt
 just ci
 ```
 
-If you enabled `nix_flake` for an application, add the lockfiles to Git before running the flake checks. Nix builds the application and runs its tests.
+For GitHub projects, `just ci` also audits GitHub Actions with zizmor. Run `just zizmor` to run the audit on its own.
+
+If you enabled `nix_flake`, validate the flake after adding the lockfiles to Git. For applications, Nix builds the project and runs its tests. For GitHub projects, Nix runs zizmor offline.
 
 ```bash
 git add flake.lock Cargo.lock

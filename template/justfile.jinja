@@ -23,8 +23,13 @@ test *args:
 doc *args:
     cargo doc --no-deps{% if rust_toolchain == "nightly" or rust_toolchain.startswith("nightly-") %} -Zrustdoc-map{% endif %}{% if project_type == "library" %} --all-features{% endif %} "$@"
 
-audit:
+audit:{% if forge == "github" %} zizmor{% endif %}{{ '' }}
     cargo audit
+{% if forge == "github" %}
+
+zizmor:
+    zizmor --offline --strict-collection --format "${ZIZMOR_FORMAT:-plain}" .
+{% endif %}
 
 typos:
     typos
