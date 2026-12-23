@@ -95,6 +95,9 @@
               pkgs.just
               pkgs.cargo-audit
               pkgs.cargo-edit
+{% if forge == "github" %}
+              pkgs.pinact
+{% endif %}
               pkgs.typos
               rustToolchain
             ];

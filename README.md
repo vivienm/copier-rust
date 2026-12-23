@@ -40,24 +40,18 @@ git add .
 nix develop
 ```
 
-Otherwise, install Rust using rustup, then install the required components and development tools (`cargo-edit` provides `cargo upgrade`):
+Otherwise, install Rust using rustup, then install the required components and development tools:
 
 ```bash
 rustup component add rustfmt clippy
-cargo install --locked cargo-edit just cargo-audit typos-cli
+cargo install --locked just cargo-audit typos-cli
 ```
 
-Update the dependencies and format the code:
+Resolve the dependencies allowed by `Cargo.toml`, format the code, and run the checks:
 
 ```bash
-cargo upgrade --incompatible
-cargo update
+cargo generate-lockfile
 cargo fmt
-```
-
-Run the checks:
-
-```bash
 just ci
 ```
 
@@ -70,11 +64,19 @@ nix flake check
 
 `nix run` uses `default-run` from `[package]` in `Cargo.toml` when set and otherwise uses the package name. Set `default-run` if you rename the main executable.
 
+If you chose GitHub, you can update and pin the workflow actions before the first commit. The Nix development shell includes pinact. For other setups, follow the [pinact installation guide](https://github.com/suzuki-shunsuke/pinact/blob/main/INSTALL.md).
+
+```bash
+pinact run --update
+```
+
+Review the workflow changes before committing. Updates can include new major versions.
+
 If you enabled `github_pages`, [configure your GitHub repository](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) before the first push to its default branch: in **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**. The generated workflow will then publish the library documentation.
 
 You are now ready to start coding!
 
-Commit the project files, including `Cargo.lock` and `.copier-answers.yml`, as well as `flake.lock` if you enabled Nix. Copier uses `.copier-answers.yml` to update the project.
+Run `git add .` after the setup steps, then commit the project files, including `Cargo.lock` and `.copier-answers.yml`, as well as `flake.lock` if you enabled Nix. Copier uses `.copier-answers.yml` to update the project.
 
 Before updating, enter the generated project's directory and make sure its working tree is clean.
 
